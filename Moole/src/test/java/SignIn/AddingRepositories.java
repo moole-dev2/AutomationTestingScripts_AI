@@ -91,7 +91,7 @@ public class AddingRepositories {
             Thread.sleep(1000);
 
 
-            // Select GitLab checkbox
+         /*   // Select GitLab checkbox
             By gitCheckbox = By.xpath(
                     "//button[.//input[@type='checkbox']]//div[contains(@class,'peer-checked:bg-gradient-to-r') or contains(@class,'bg-card-secondary')]"
             );
@@ -105,7 +105,7 @@ public class AddingRepositories {
             System.out.println("Git checkbox selected");
             Thread.sleep(1000);
 
-
+*/
 
             // Click GitHub
             WebElement gitHub = wait.until(
@@ -117,9 +117,6 @@ public class AddingRepositories {
             System.out.println("GitHub clicked");
 
             Thread.sleep(1000);
-
-
-         
 
             System.out.println("Search cleared");
 
@@ -178,13 +175,27 @@ public class AddingRepositories {
 
             Thread.sleep(1000);
             
-            // Search go-test
+            // Search go_test
             WebElement searchRepo = wait.until(
                     ExpectedConditions.elementToBeClickable(
                             By.id("repo-filter")
                     )
             );
-            searchRepo.sendKeys("go-test");
+            searchRepo.sendKeys("go_test");
+
+            System.out.println("Searched for go_test");
+
+            Thread.sleep(1000);
+            searchRepo.clear();
+
+            
+            // Search go-test
+            WebElement searchRepo1 = wait.until(
+                    ExpectedConditions.elementToBeClickable(
+                            By.id("repo-filter")
+                    )
+            );
+            searchRepo1.sendKeys("go-test");
 
             System.out.println("Searched for go-test");
 
@@ -205,7 +216,7 @@ public class AddingRepositories {
 
 
             // Clear search box
-            searchRepo.clear();
+            searchRepo1.clear();
 
             // Import selected repositories
             WebElement importButton = wait.until(

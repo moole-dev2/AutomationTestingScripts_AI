@@ -194,9 +194,25 @@ public class APIToken {
 
             } catch (Exception e) {
                 System.out.println("Project selection not found: " + e.getMessage());
+                
             }
+         // Locate My Project row
+            By myProjectPath = By.xpath(
+                "//div[contains(@class,'cursor-pointer') and .//span[normalize-space()='My Project']]"
+            );
 
-            // ================= EXPIRY =================
+            // Wait until clickable
+            WebElement myProject = wait.until(
+                ExpectedConditions.elementToBeClickable(myProjectPath)
+            );
+
+            // Click My Project
+            myProject.click();
+
+            System.out.println("My Project clicked successfully");
+
+            waitBetweenActions(driver, 2);
+
          // ================= EXPIRY =================
             try {
 
@@ -316,7 +332,12 @@ public class APIToken {
         System.out.println("Done clicked");
     }
 
-    // ================= OPEN ACTIONS MENU (the 3-dot menu) =================
+    private static void waitBetweenActions(WebDriver driver, int i) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	// ================= OPEN ACTIONS MENU (the 3-dot menu) =================
     // Confirmed exact markup: aria-label="Open actions menu"
     public static void openActionsMenu(WebDriver driver,
                                        WebDriverWait wait,
