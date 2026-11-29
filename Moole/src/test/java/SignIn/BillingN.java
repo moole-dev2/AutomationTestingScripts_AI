@@ -137,67 +137,74 @@ public class BillingN {
 
             Thread.sleep(3000);
 
-            // =====================================================
-            // ADD YOUR FIRST CARD
-            // =====================================================
+         // =====================================================
+         // ADD YOUR FIRST CARD
+         // =====================================================
 
-            WebElement addCard = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            By.xpath(
-                                    "//button[normalize-space()='Add Your First Card']"
-                            )
-                    )
-            );
+         System.out.println("Looking for Add Card button...");
 
-            js.executeScript(
-                    "arguments[0].scrollIntoView({block:'center'});",
-                    addCard
-            );
+         By addCardPath = By.xpath(
+                 "//button[@type='submit' and .//span[normalize-space()='Add Card']]"
+         );
 
-            Thread.sleep(1000);
+         WebElement addCardButton = wait.until(
+                 ExpectedConditions.elementToBeClickable(addCardPath)
+         );
 
-            js.executeScript(
-                    "arguments[0].click();",
-                    addCard
-            );
+         js.executeScript(
+                 "arguments[0].scrollIntoView({block:'center'});",
+                 addCardButton
+         );
 
-            System.out.println("Clicked Add Your First Card");
+         Thread.sleep(1000);
 
-            Thread.sleep(4000);
+         addCardButton.click();
 
-            // =====================================================
-            // CARD NUMBER
-            // =====================================================
+         System.out.println("Add Card button clicked successfully");
 
-            fillStripeField(
-                    driver,
-                    By.id("payment-numberInput"),
-                    "5555555555554444",
-                    "Card Number"
-            );
+         waitBetweenActions(driver, 3);
 
-            // =====================================================
-            // EXPIRY
-            // =====================================================
 
-            fillStripeField(
-                    driver,
-                    By.name("expiry"),
-                    "07/31",
-                    "Expiry"
-            );
+         // =====================================================
+         // CARD NUMBER
+         // =====================================================
 
-            // =====================================================
-            // CVC
-            // =====================================================
+         fillPaymentField(
+                 driver,
+                 By.id("payment-numberInput"),
+                 "4242424242424242",
+                 "Card Number"
+         );
 
-            fillStripeField(
-                    driver,
-                    By.name("cvc"),
-                    "270",
-                    "CVC"
-            );
+         waitBetweenActions(driver, 2);
 
+
+         // =====================================================
+         // EXPIRATION DATE
+         // =====================================================
+
+         fillPaymentField(
+                 driver,
+                 By.id("payment-expiryInput"),
+                 "12/28",
+                 "Expiration Date"
+         );
+
+         waitBetweenActions(driver, 2);
+
+
+         // =====================================================
+         // CVC
+         // =====================================================
+
+         fillPaymentField(
+                 driver,
+                 By.id("payment-cvcInput"),
+                 "123",
+                 "CVC"
+         );
+
+         waitBetweenActions(driver, 2);
             // =====================================================
             // EMAIL
             // =====================================================
@@ -282,7 +289,7 @@ public class BillingN {
             Thread.sleep(500);
 
             // Type address slowly
-            String address = "1125 Miller Lane";
+            String address = "1125 Miller Lane, Buffalo Grove, IL 60089";
 
             for (char c : address.toCharArray()) {
 
@@ -433,51 +440,60 @@ public class BillingN {
             );
 
             Thread.sleep(3000);
+            
+         // Open Actions Menu
 
-            // =====================================================
-            // DOWNLOAD INVOICE
-            // =====================================================
-
-            WebElement invoice = wait.until(
+            WebElement actionsMenu = wait.until(
                     ExpectedConditions.elementToBeClickable(
-                            By.xpath(
-                                    "//a[@aria-label='Download Invoice']"
-                            )
+                            By.xpath("//button[@aria-label='Open actions menu']")
                     )
             );
 
-            js.executeScript(
-                    "arguments[0].click();",
-                    invoice
-            );
+            actionsMenu.click();
 
-            System.out.println(
-                    "Invoice Downloaded"
-            );
+            System.out.println("Actions menu clicked successfully");
 
-            Thread.sleep(2000);
+         // =====================================================
+         // DOWNLOAD INVOICE
+         // =====================================================
 
-            // =====================================================
-            // DOWNLOAD RECEIPT
-            // =====================================================
+         WebElement invoice = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                         By.xpath(
+                                 "//button[@role='menuitem'][.//span[normalize-space()='Download Invoice']]"
+                         )
+                 )
+         );
 
-            WebElement receipt = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            By.xpath(
-                                    "//a[@aria-label='Download Receipt']"
-                            )
-                    )
-            );
+         js.executeScript(
+                 "arguments[0].click();",
+                 invoice
+         );
 
-            js.executeScript(
-                    "arguments[0].click();",
-                    receipt
-            );
+         System.out.println("Invoice Downloaded");
 
-            System.out.println(
-                    "Receipt Downloaded"
-            );
+         Thread.sleep(2000);
 
+      // =====================================================
+      // DOWNLOAD RECEIPT
+      // =====================================================
+
+      WebElement receipt = wait.until(
+              ExpectedConditions.elementToBeClickable(
+                      By.xpath(
+                              "//button[@role='menuitem'][.//span[normalize-space()='Download Receipt']]"
+                      )
+              )
+      );
+
+      js.executeScript(
+              "arguments[0].click();",
+              receipt
+      );
+
+      System.out.println("Receipt Downloaded");
+
+      Thread.sleep(2000);
             System.out.println();
             System.out.println(
                     "=========================================="
@@ -519,12 +535,20 @@ public class BillingN {
                     "Browser Closed"
             );
 
-            // driver.quit();
+             driver.quit();
         }
     }
 
 
-    // =========================================================
+    private void waitBetweenActions(WebDriver driver, int seconds) {
+        try {
+            Thread.sleep(seconds * 1000L);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Wait interrupted", e);
+        }
+    }
+	// =========================================================
     // FIND ADDRESS FIELD
     // =========================================================
 
@@ -654,7 +678,7 @@ public class BillingN {
     // SELECT ADDRESS SUGGESTION
     // =========================================================
 
-    public static void selectAddressSuggestion(
+  /*  public static void selectAddressSuggestion(
             WebDriver driver,
             WebElement addressField,
             String expectedAddress)
@@ -1000,7 +1024,191 @@ public class BillingN {
                         + expectedAddress
         );
     }
+*/
+    
+    public static void selectAddressSuggestion(
+            WebDriver driver,
+            WebElement addressField,
+            String expectedAddress)
+            throws InterruptedException {
 
+        JavascriptExecutor js =
+                (JavascriptExecutor) driver;
+
+        System.out.println();
+        System.out.println("==========================================");
+        System.out.println("SELECTING GOOGLE ADDRESS SUGGESTION");
+        System.out.println("==========================================");
+
+        // IMPORTANT:
+        // Do NOT switch to defaultContent().
+        // The address field and its suggestions are inside iframe depth 1.
+
+        String expectedStreet = "1125 miller lane";
+        String expectedCity = "buffalo grove";
+
+        // Wait for Google suggestions to appear
+        Thread.sleep(2500);
+
+        // Google Places and common autocomplete selectors
+        By suggestionLocator = By.cssSelector(
+                ".pac-container .pac-item, " +
+                ".pac-item, " +
+                "[role='option'], " +
+                "#autocomplete-search li, " +
+                "#autocomplete-search [role='option']"
+        );
+
+        boolean selected = false;
+
+        for (int attempt = 1; attempt <= 15; attempt++) {
+
+            try {
+
+                // Search suggestions in the CURRENT iframe
+                List<WebElement> suggestions =
+                        driver.findElements(suggestionLocator);
+
+                System.out.println(
+                        "Attempt " + attempt +
+                        " - Suggestions found: " +
+                        suggestions.size()
+                );
+
+                for (WebElement suggestion : suggestions) {
+
+                    try {
+
+                        if (!suggestion.isDisplayed()) {
+                            continue;
+                        }
+
+                        String suggestionText =
+                                suggestion.getText()
+                                        .toLowerCase()
+                                        .replaceAll("\\s+", " ")
+                                        .trim();
+
+                        System.out.println(
+                                "Google suggestion: " +
+                                suggestionText
+                        );
+
+                        // Select only the requested street AND city
+                        if (suggestionText.contains(expectedStreet)
+                                && suggestionText.contains(expectedCity)) {
+
+                            System.out.println();
+                            System.out.println(
+                                    "MATCHING ADDRESS FOUND: " +
+                                    suggestion.getText()
+                            );
+
+                            js.executeScript(
+                                    "arguments[0].scrollIntoView({block:'center'});",
+                                    suggestion
+                            );
+
+                            Thread.sleep(500);
+
+                            try {
+
+                                suggestion.click();
+
+                            } catch (Exception e) {
+
+                                js.executeScript(
+                                        "arguments[0].click();",
+                                        suggestion
+                                );
+                            }
+
+                            Thread.sleep(1500);
+
+                            selected = true;
+
+                            System.out.println(
+                                    "Requested address suggestion clicked."
+                            );
+
+                            break;
+                        }
+
+                    } catch (StaleElementReferenceException e) {
+                        break;
+                    }
+                }
+
+                if (selected) {
+                    break;
+                }
+
+            } catch (Exception e) {
+
+                System.out.println(
+                        "Suggestion search error: " +
+                        e.getMessage()
+                );
+            }
+
+            Thread.sleep(700);
+        }
+
+        // Keyboard fallback, still inside the SAME iframe
+        if (!selected) {
+
+            System.out.println(
+                    "Matching suggestion not found in the DOM."
+            );
+
+            System.out.println(
+                    "Trying keyboard selection..."
+            );
+
+            try {
+
+                addressField.click();
+
+                Thread.sleep(500);
+
+                addressField.sendKeys(Keys.ARROW_DOWN);
+
+                Thread.sleep(500);
+
+                addressField.sendKeys(Keys.ENTER);
+
+                Thread.sleep(2000);
+
+                selected = true;
+
+                System.out.println(
+                        "Keyboard selection attempted."
+                );
+
+            } catch (Exception e) {
+
+                System.out.println(
+                        "Keyboard selection failed: " +
+                        e.getMessage()
+                );
+            }
+        }
+
+        if (!selected) {
+
+            throw new RuntimeException(
+                    "Could not select the requested Google address suggestion."
+            );
+        }
+
+        System.out.println(
+                "Address suggestion selection step completed."
+        );
+
+        System.out.println(
+                "=========================================="
+        );
+    }
 
     // =========================================================
     // CLICK ADDRESS OPTION
