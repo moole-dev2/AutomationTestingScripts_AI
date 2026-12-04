@@ -2,6 +2,7 @@ package SignIn;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -27,6 +28,8 @@ public class CreatTeam {
 
         WebDriver driver = new ChromeDriver();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
 
         try {
             // --- Step 1: Open Moole.ai and click Sign In ---
@@ -273,6 +276,39 @@ public class CreatTeam {
 
     	    	saveButton.click();
   	          Thread.sleep(3000);
+  	          
+  	     // Locate the Search teams input field
+  	        By searchTeams = By.xpath("//input[@placeholder='Search teams']");
+
+  	        WebElement searchInput = wait.until(
+  	            ExpectedConditions.visibilityOfElementLocated(searchTeams)
+  	        );
+
+  	        // Enter "Testing"
+  	        searchInput.clear();
+  	        searchInput.sendKeys("Test");
+  	        System.out.println("Entered: Testing");
+
+  	        Thread.sleep(2000);
+
+  	        // Clear the input
+  	        searchInput.clear();
+  	        System.out.println("Search field cleared");
+
+  	        Thread.sleep(1000);
+
+  	        // Enter "jjjj"
+  	        searchInput.sendKeys("Testing");
+  	        System.out.println("Entered: jjjj");
+
+  	        Thread.sleep(2000);
+  	        
+  	   // Clear the input using Backspace
+  	      searchInput.sendKeys(Keys.CONTROL, "a");
+  	      searchInput.sendKeys(Keys.BACK_SPACE);
+
+  	      System.out.println("Search field cleared using Backspace");
+  	        
   	        WebElement actionsButton2 = wait.until(
   	    	        ExpectedConditions.elementToBeClickable(
   	    	                By.xpath("//button[starts-with(@aria-label,'Actions for ')]")
@@ -309,6 +345,52 @@ public class CreatTeam {
     	deleteButton11.click();
 
       Thread.sleep(3000);
+      
+   // ================= CLICK ADD EXISTING TEAM =================
+      By addExistingTeam = By.xpath(
+          "//button[@type='button' and .//span[normalize-space()='Add Existing Team']]"
+      );
+
+      WebElement addTeamButton = wait.until(
+          ExpectedConditions.elementToBeClickable(addExistingTeam)
+      );
+
+      js.executeScript("arguments[0].scrollIntoView({block:'center'});", addTeamButton);
+      addTeamButton.click();
+
+      System.out.println("Clicked Add Existing Team");
+
+      Thread.sleep(1500);
+
+
+      // ================= CLICK VIEW TEAMS =================
+      By viewTeams = By.xpath(
+          "//button[@type='button' and normalize-space()='View Teams']"
+      );
+
+      WebElement viewTeamsButton = wait.until(
+          ExpectedConditions.elementToBeClickable(viewTeams)
+      );
+
+      viewTeamsButton.click();
+
+      System.out.println("Clicked View Teams");
+
+      Thread.sleep(2000);
+
+
+      // ================= CLOSE POPUP =================
+      By closePopup = By.xpath(
+          "//button[@aria-label='Close popup']"
+      );
+
+      WebElement closeButton = wait.until(
+          ExpectedConditions.elementToBeClickable(closePopup)
+      );
+
+      closeButton.click();
+
+      System.out.println("Closed popup successfully");
       
    // ======================================
  /*  // BACK TO TEAMS PAGE
@@ -486,6 +568,8 @@ public class CreatTeam {
 		System.out.println("Team Deleted Successfully");
 		
 		Thread.sleep(5000);*/
+      
+      
 
 
 
