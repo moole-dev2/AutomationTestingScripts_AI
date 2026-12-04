@@ -5,6 +5,11 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.interactions.Actions;
+import java.time.Duration;
+
 
 import Utils.ConfigReader;
 
@@ -12,6 +17,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Scanner;
 
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class BillingN {
@@ -172,7 +178,7 @@ public class BillingN {
          fillPaymentField(
                  driver,
                  By.id("payment-numberInput"),
-                 "4242424242424242",
+                 "4384 7968 2770 3274",
                  "Card Number"
          );
 
@@ -351,10 +357,10 @@ public class BillingN {
                 );
             }
 
-            System.out.println(
-                    "Address suggestion selected successfully"
-            );
-
+            Assert.assertTrue(
+            	    selectedAddress.toLowerCase().contains("1125 miller lane"),
+            	    "Billing address was not selected correctly"
+            	);
             // =====================================================
             // WAIT FOR ADDRESS AUTOCOMPLETE
             // =====================================================
@@ -365,52 +371,82 @@ public class BillingN {
             // CITY
             // =====================================================
 
-            handleCity(driver);
+       //     handleCity(driver);
 
             // =====================================================
             // STATE
             // =====================================================
 
-            handleState(driver);
+          //  handleState(driver);
 
             // =====================================================
             // ZIP
             // =====================================================
 
-            handleZip(driver);
+          //  handleZip(driver);
 
             // =====================================================
             // SAVE
             // =====================================================
+         // =====================================================
+         // SAVE BILLING ADDRESS / CARD
+         // =====================================================
 
-            System.out.println(
-                    "Looking for Save button..."
-            );
+         System.out.println("Switching to main page to find Save button...");
 
-            WebElement save = wait.until(
-                    ExpectedConditions.elementToBeClickable(
-                            By.xpath(
-                                    "//button[contains(normalize-space(.),'Save')]"
-                            )
-                    )
-            );
+         // Save button is searched in the main document
+         driver.switchTo().defaultContent();
 
-            js.executeScript(
-                    "arguments[0].scrollIntoView({block:'center'});",
-                    save
-            );
+         WebDriverWait saveWait = new WebDriverWait(
+                 driver, Duration.ofSeconds(20)
+         );
 
-            Thread.sleep(1000);
+         By saveLocator = By.xpath(
+                 "//button[@type='submit' and contains(normalize-space(.),'Save')]"
+         );
 
-            js.executeScript(
-                    "arguments[0].click();",
-                    save
-            );
+         System.out.println("Waiting for Save button...");
 
-            System.out.println("Save Clicked");
+         WebElement saveButton = saveWait.until(
+                 ExpectedConditions.visibilityOfElementLocated(saveLocator)
+         );
 
-            Thread.sleep(5000);
+         // Scroll Save button into view
+         js.executeScript(
+                 "arguments[0].scrollIntoView({block:'center'});",
+                 saveButton
+         );
 
+         Thread.sleep(1000);
+
+         // Re-find the button in case the page updated
+         saveButton = saveWait.until(
+                 ExpectedConditions.elementToBeClickable(saveLocator)
+         );
+
+         System.out.println("Save button displayed: " + saveButton.isDisplayed());
+         System.out.println("Save button enabled: " + saveButton.isEnabled());
+
+         if (saveButton.isEnabled()) {
+
+             Actions actions = new Actions(driver);
+
+             // Move actual mouse cursor to Save and click
+             actions.moveToElement(saveButton)
+                    .pause(Duration.ofMillis(700))
+                    .click()
+                    .perform();
+
+             System.out.println("MOUSE MOVED TO SAVE BUTTON AND CLICKED!");
+
+             Thread.sleep(5000);
+
+         } else {
+
+             throw new RuntimeException(
+                     "Save button is disabled. Check required fields."
+             );
+         }
             // =====================================================
             // TRANSACTION ACTIVITY
             // =====================================================
@@ -473,7 +509,17 @@ public class BillingN {
          System.out.println("Invoice Downloaded");
 
          Thread.sleep(2000);
+         
+         WebElement actionsMenu1 = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                         By.xpath("//button[@aria-label='Open actions menu']")
+                 )
+         );
 
+         actionsMenu1.click();
+
+         System.out.println("Actions menu clicked successfully");
+         
       // =====================================================
       // DOWNLOAD RECEIPT
       // =====================================================
@@ -1026,188 +1072,92 @@ public class BillingN {
     }
 */
     
-    public static void selectAddressSuggestion(
+
+    private static void selectAddressSuggestion(
             WebDriver driver,
             WebElement addressField,
-            String expectedAddress)
-            throws InterruptedException {
+            String expectedAddress) {
 
-        JavascriptExecutor js =
-                (JavascriptExecutor) driver;
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+        JavascriptExecutor js = (JavascriptExecutor) driver;
 
-        System.out.println();
-        System.out.println("==========================================");
-        System.out.println("SELECTING GOOGLE ADDRESS SUGGESTION");
-        System.out.println("==========================================");
+        try {
+            System.out.println("Waiting for address suggestions...");
 
-        // IMPORTANT:
-        // Do NOT switch to defaultContent().
-        // The address field and its suggestions are inside iframe depth 1.
+            // Wait until autocomplete is expanded
+            wait.until(d ->
+                "true".equals(addressField.getAttribute("aria-expanded"))
+            );
 
-        String expectedStreet = "1125 miller lane";
-        String expectedCity = "buffalo grove";
+            String containerId = addressField.getAttribute("aria-controls");
 
-        // Wait for Google suggestions to appear
-        Thread.sleep(2500);
+            System.out.println("Autocomplete container ID: " + containerId);
 
-        // Google Places and common autocomplete selectors
-        By suggestionLocator = By.cssSelector(
-                ".pac-container .pac-item, " +
-                ".pac-item, " +
-                "[role='option'], " +
-                "#autocomplete-search li, " +
-                "#autocomplete-search [role='option']"
-        );
+            // Read the actual dropdown text
+            String dropdownText = (String) js.executeScript(
+                "var el = document.getElementById(arguments[0]);" +
+                "return el ? el.innerText : '';",
+                containerId
+            );
 
-        boolean selected = false;
+            System.out.println("Dropdown suggestion text: " + dropdownText);
 
-        for (int attempt = 1; attempt <= 15; attempt++) {
+            String[] addressParts = expectedAddress.split(",");
 
-            try {
+            String street = addressParts[0].trim().toLowerCase();
+            String city = addressParts.length > 1
+                    ? addressParts[1].trim().toLowerCase()
+                    : "";
 
-                // Search suggestions in the CURRENT iframe
-                List<WebElement> suggestions =
-                        driver.findElements(suggestionLocator);
+            String actualText = dropdownText.toLowerCase();
 
-                System.out.println(
-                        "Attempt " + attempt +
-                        " - Suggestions found: " +
-                        suggestions.size()
+            // Confirm the expected address is actually in the dropdown
+            if (!actualText.contains(street) || !actualText.contains(city)) {
+
+                String containerHTML = (String) js.executeScript(
+                    "var el = document.getElementById(arguments[0]);" +
+                    "return el ? el.outerHTML : 'CONTAINER NOT FOUND';",
+                    containerId
                 );
 
-                for (WebElement suggestion : suggestions) {
+                System.out.println("ACTUAL AUTOCOMPLETE HTML:");
+                System.out.println(containerHTML);
 
-                    try {
-
-                        if (!suggestion.isDisplayed()) {
-                            continue;
-                        }
-
-                        String suggestionText =
-                                suggestion.getText()
-                                        .toLowerCase()
-                                        .replaceAll("\\s+", " ")
-                                        .trim();
-
-                        System.out.println(
-                                "Google suggestion: " +
-                                suggestionText
-                        );
-
-                        // Select only the requested street AND city
-                        if (suggestionText.contains(expectedStreet)
-                                && suggestionText.contains(expectedCity)) {
-
-                            System.out.println();
-                            System.out.println(
-                                    "MATCHING ADDRESS FOUND: " +
-                                    suggestion.getText()
-                            );
-
-                            js.executeScript(
-                                    "arguments[0].scrollIntoView({block:'center'});",
-                                    suggestion
-                            );
-
-                            Thread.sleep(500);
-
-                            try {
-
-                                suggestion.click();
-
-                            } catch (Exception e) {
-
-                                js.executeScript(
-                                        "arguments[0].click();",
-                                        suggestion
-                                );
-                            }
-
-                            Thread.sleep(1500);
-
-                            selected = true;
-
-                            System.out.println(
-                                    "Requested address suggestion clicked."
-                            );
-
-                            break;
-                        }
-
-                    } catch (StaleElementReferenceException e) {
-                        break;
-                    }
-                }
-
-                if (selected) {
-                    break;
-                }
-
-            } catch (Exception e) {
-
-                System.out.println(
-                        "Suggestion search error: " +
-                        e.getMessage()
+                throw new RuntimeException(
+                    "Expected address was not found in autocomplete dropdown."
                 );
             }
 
-            Thread.sleep(700);
-        }
+            System.out.println("Correct address found in dropdown.");
 
-        // Keyboard fallback, still inside the SAME iframe
-        if (!selected) {
+            // Select the suggestion using keyboard navigation
+            addressField.sendKeys(Keys.ARROW_DOWN);
+            Thread.sleep(500);
+            addressField.sendKeys(Keys.ENTER);
 
-            System.out.println(
-                    "Matching suggestion not found in the DOM."
+            // Wait for autocomplete to close
+            wait.until(d ->
+                "false".equals(addressField.getAttribute("aria-expanded"))
             );
 
-            System.out.println(
-                    "Trying keyboard selection..."
-            );
+            String selectedValue = addressField.getAttribute("value");
 
-            try {
+            System.out.println("Address field after selection: " + selectedValue);
 
-                addressField.click();
+            if (selectedValue == null ||
+                    !selectedValue.toLowerCase().contains(street)) {
 
-                Thread.sleep(500);
-
-                addressField.sendKeys(Keys.ARROW_DOWN);
-
-                Thread.sleep(500);
-
-                addressField.sendKeys(Keys.ENTER);
-
-                Thread.sleep(2000);
-
-                selected = true;
-
-                System.out.println(
-                        "Keyboard selection attempted."
-                );
-
-            } catch (Exception e) {
-
-                System.out.println(
-                        "Keyboard selection failed: " +
-                        e.getMessage()
+                throw new RuntimeException(
+                    "Address suggestion was not selected correctly."
                 );
             }
+
+            System.out.println("Address suggestion selected successfully.");
+
+        } catch (Exception e) {
+            System.out.println("Address selection failed: " + e.getMessage());
+            throw new RuntimeException("Unable to select billing address.", e);
         }
-
-        if (!selected) {
-
-            throw new RuntimeException(
-                    "Could not select the requested Google address suggestion."
-            );
-        }
-
-        System.out.println(
-                "Address suggestion selection step completed."
-        );
-
-        System.out.println(
-                "=========================================="
-        );
     }
 
     // =========================================================

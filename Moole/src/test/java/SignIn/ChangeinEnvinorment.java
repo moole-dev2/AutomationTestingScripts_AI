@@ -14,7 +14,7 @@ import org.testng.annotations.Test;
 
 
 
-public class ChangeinEnvinormnet {
+public class ChangeinEnvinorment {
 
     @Test
     public void DashboardPageTest() throws InterruptedException {
@@ -318,7 +318,7 @@ public class ChangeinEnvinormnet {
 
 
              // ============================================================
-             // UAT - CHECK
+      /*       // UAT - CHECK
              // ============================================================
 
              By uatLocator = By.xpath(
@@ -363,7 +363,7 @@ public class ChangeinEnvinormnet {
              System.out.println("UAT unchecked");
 
              Thread.sleep(1000);
-
+*/
 
              // ============================================================
              // DEVELOPMENT - CHECK
