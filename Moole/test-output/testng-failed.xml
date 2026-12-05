@@ -3,11 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="SignIn.SoftwareCompositionComponents">
+      <class name="Home.AskMoole">
         <methods>
-          <include name="IntegrationGitHubTest"/>
+          <include name="GetDemoTest"/>
         </methods>
-      </class> <!-- SignIn.SoftwareCompositionComponents -->
+      </class> <!-- Home.AskMoole -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
