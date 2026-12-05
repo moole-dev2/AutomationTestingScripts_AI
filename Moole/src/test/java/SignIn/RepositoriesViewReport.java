@@ -185,7 +185,7 @@ public class RepositoriesViewReport {
              Thread.sleep(1000);
 
 
-          // ================= CLICK TYPE DROPDOWN =================
+       /*   // ================= CLICK TYPE DROPDOWN =================
 
 
              WebElement typeButton = wait.until(
@@ -235,30 +235,168 @@ public class RepositoriesViewReport {
 
              System.out.println("Type dropdown closed");
              Thread.sleep(1000);
-             
-          // ================= CLICK PLUS BUTTON =================
-
-             WebElement plusButton = wait.until(
-                     ExpectedConditions.elementToBeClickable(
-                             By.xpath("//span[normalize-space()='+']")
-                     )
+             */
+          // Locate all View findings buttons
+             List<WebElement> viewFindingsButtons = driver.findElements(
+                 By.xpath("//button[contains(.,'View findings')]")
              );
 
-             plusButton.click();
+             boolean clicked = false;
 
-             System.out.println("Plus (+) button clicked");
+             for (WebElement button : viewFindingsButtons) {
 
-             Thread.sleep(1000);
+                 if (button.isDisplayed() && button.isEnabled()) {
+
+                     button.click();
+
+                     System.out.println("View findings button clicked successfully.");
+
+                     waitBetweenActions();
+
+                     clicked = true;
+                     break;
+                 }
+             }
+
+             if (!clicked) {
+                 System.out.println("No visible View findings button found.");
+             }
              
-          // ================= SCROLL DOWN =================
+          // Wait for all findings to appear
+             List<WebElement> findings = wait.until(
+                 ExpectedConditions.visibilityOfAllElementsLocatedBy(
+                     By.xpath("//li[.//span[contains(@class,'text-white')]]")
+                 )
+             );
 
-             js.executeScript("window.scrollBy(0, 500);");
-
-             System.out.println("Scrolled down");
-
-             Thread.sleep(1000);
+             // Select the first visible finding
+             for (WebElement finding : findings) {
+                 if (finding.isDisplayed() && finding.isEnabled()) {
+                     finding.click();
+                     System.out.println("Finding selected: " + finding.getText());
+                     break;
+                 }
+             }
              
-          // ================= CLICK FINDING =================
+          // Click the Suppress button
+             WebElement suppressButton = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//button[.//span[normalize-space()='Suppress']]")
+                 )
+             );
+             suppressButton.click();
+
+             System.out.println("Suppress button clicked.");
+             waitBetweenActions();
+
+
+             // Open the expiration dropdown
+             WebElement expirationDropdown = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//button[@aria-haspopup='dialog' and .//span[contains(text(),'No expiration date')]]")
+                 )
+             );
+             expirationDropdown.click();
+
+             System.out.println("Expiration dropdown opened.");
+             waitBetweenActions();
+
+
+             // Select Custom expiration date
+             WebElement customExpiration = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//div[normalize-space()='Custom expiration date']")
+                 )
+             );
+             customExpiration.click();
+
+             System.out.println("Custom expiration date selected.");
+             waitBetweenActions();
+
+
+          // Find enabled dates only inside the calendar
+             List<WebElement> availableDates = wait.until(
+                 ExpectedConditions.presenceOfAllElementsLocatedBy(
+                     By.xpath("//table[@role='grid']//td[@data-day and not(@data-disabled)]/button[not(@disabled)]")
+                 )
+             );
+
+             boolean dateSelected = false;
+
+             for (WebElement date : availableDates) {
+
+                 if (date.isDisplayed() && date.isEnabled()) {
+
+                     System.out.println("Selecting date: " + date.getAttribute("aria-label"));
+
+                     date.click();
+
+                     System.out.println("Date selected successfully.");
+
+                     waitBetweenActions();
+
+                     dateSelected = true;
+                     break;
+                 }
+             }
+
+             if (!dateSelected) {
+                 System.out.println("No available date found.");
+             }
+
+             // Select an available time, if a time dropdown is displayed
+             // The exact XPath depends on the time dropdown HTML.
+
+
+             // Click Cancel
+             WebElement cancelButton = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//button[normalize-space()='Cancel']")
+                 )
+             );
+             cancelButton.click();
+
+             System.out.println("Cancel button clicked successfully.");
+             waitBetweenActions();
+             
+          // Wait until the Close button is clickable
+             WebElement closeButton = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//button[@aria-label='Close']")
+                 )
+             );
+
+             // Click the Close button
+             closeButton.click();
+
+             System.out.println("Close button clicked successfully.");
+             waitBetweenActions();
+             
+          // Locate all View findings buttons
+             List<WebElement> viewFindingsButtons1 = driver.findElements(
+                 By.xpath("//button[contains(normalize-space(.), 'View findings')]")
+             );
+
+             boolean clicked1 = false;
+
+             for (WebElement button : viewFindingsButtons1) {
+                 if (button.isDisplayed() && button.isEnabled()) {
+
+                     // Click to hide the findings
+                     button.click();
+
+                     System.out.println("View findings button clicked again to hide the findings.");
+                     waitBetweenActions();
+
+                     clicked1 = true;
+                     break;
+                 }
+             }
+
+             if (!clicked1) {
+                 System.out.println("No visible View findings button found.");
+             }
+     /*     // ================= CLICK FINDING =================
 
              WebElement finding = wait.until(
                      ExpectedConditions.elementToBeClickable(
@@ -401,4 +539,13 @@ public class RepositoriesViewReport {
                   driver.quit();
               }
           }
+    public void waitBetweenActions() {
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println("Wait interrupted: " + e.getMessage());
+        }
+    
+	}
       }

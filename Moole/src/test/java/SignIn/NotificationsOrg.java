@@ -263,7 +263,7 @@ public class NotificationsOrg {
                             By.id("ncc-cc")));
 
             ccInput.clear();
-            ccInput.sendKeys("moole.dev@gmail.com",",","moole.dev.@gmail.com");
+            ccInput.sendKeys("moole.dev.3@gmail.com");
             Thread.sleep(2000);
 
             

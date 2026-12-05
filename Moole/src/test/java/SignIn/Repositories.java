@@ -454,7 +454,7 @@ public class Repositories {
 
             Thread.sleep(1000);
             
-         // ================= CLOSE DRAWER =================
+     /*    // ================= CLOSE DRAWER =================
 
             WebElement closeDrawer = wait.until(
                     ExpectedConditions.elementToBeClickable(
@@ -466,7 +466,19 @@ public class Repositories {
 
             System.out.println("Close drawer clicked");
 
-            Thread.sleep(1000);
+            Thread.sleep(1000);*/
+            
+         // Click Close Drawer
+            WebElement closeDrawerButton = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                    By.xpath("//button[@aria-label='Close drawer']")
+                )
+            );
+
+            closeDrawerButton.click();
+
+            System.out.println("Close Drawer button clicked successfully.");
+
  
          driver.quit();
 

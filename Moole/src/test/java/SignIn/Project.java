@@ -226,7 +226,7 @@ public class Project {
       System.out.println("Clicked Second Arrow Button");
       Thread.sleep(3000);
       
-  */
+  
    // ======================================
    // CLICK MOOLE PROJECT
    // ======================================
@@ -254,7 +254,30 @@ public class Project {
            mooleProject
    );
    System.out.println("Clicked Moole Project");
-   Thread.sleep(5000);
+   Thread.sleep(5000);*/
+         
+      // Locate My Project
+         WebElement projectName1 = wait.until(
+             ExpectedConditions.visibilityOfElementLocated(
+                 By.xpath("//div[contains(@class,'flex-1') and contains(@class,'min-w-0')]/span[normalize-space()='My Project']")
+             )
+         );
+
+         System.out.println("Project Name: " + projectName1.getText());
+
+         waitBetweenActions();
+
+
+         // Verify Active status
+         WebElement projectStatus = wait.until(
+             ExpectedConditions.visibilityOfElementLocated(
+                 By.xpath("//span[normalize-space()='Active' and contains(@class,'bg-green-500/20')]")
+             )
+         );
+
+         System.out.println("Project Status: " + projectStatus.getText());
+
+         waitBetweenActions();
    
    
         } catch (Exception e) {
@@ -264,4 +287,9 @@ public class Project {
             driver.quit();
         }
     }
+
+	private void waitBetweenActions() {
+		// TODO Auto-generated method stub
+		
+	}
 }
