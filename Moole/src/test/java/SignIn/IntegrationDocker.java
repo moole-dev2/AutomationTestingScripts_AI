@@ -119,7 +119,7 @@ public class IntegrationDocker {
 					
 					//  Click Save
 					saveButton.click();
-					Thread.sleep(500);
+					Thread.sleep(1000);
 					
 
         } catch (Exception e) {

@@ -71,6 +71,122 @@ public class MembersTeam {
                 System.out.println("Clicked on Members");
 
                 Thread.sleep(2000);
+                
+
+             // STEP 1: Click Go to Teams
+             WebElement goToTeams = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//a[@href='/app/project/list-teams']")
+                 )
+             );
+
+             goToTeams.click();
+
+             System.out.println("Go to Teams clicked.");
+
+             waitBetweenActions();
+
+
+             // STEP 2: Click Add Existing Team
+             WebElement addExistingTeam = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//button[.//span[normalize-space()='Add Existing Team']]")
+                 )
+             );
+
+             addExistingTeam.click();
+
+             System.out.println("Add Existing Team clicked.");
+
+             waitBetweenActions();
+
+
+             // STEP 3: Close popup
+             WebElement closePopup = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//button[@aria-label='Close popup']")
+                 )
+             );
+
+             closePopup.click();
+
+             System.out.println("Popup closed successfully.");
+
+             waitBetweenActions();
+
+
+             // STEP 4: Click Create New Team
+             WebElement createNewTeam = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//button[.//span[normalize-space()='Create New Team']]")
+                 )
+             );
+
+             createNewTeam.click();
+
+             System.out.println("Create New Team clicked.");
+
+             waitBetweenActions();
+
+
+             // STEP 5: Enter Team Name
+             WebElement teamName = wait.until(
+                 ExpectedConditions.visibilityOfElementLocated(
+                     By.xpath("//input[@id='name' and @name='name']")
+                 )
+             );
+
+             teamName.clear();
+             teamName.sendKeys("testing");
+
+             System.out.println("Team name entered: Testing");
+
+             waitBetweenActions();
+
+
+             // STEP 6: Click Create Team
+             WebElement createTeamButton = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//button[@type='submit' and .//span[normalize-space()='Create Team']]")
+                 )
+             );
+
+             createTeamButton.click();
+
+             System.out.println("Create Team button clicked.");
+
+             waitBetweenActions();
+
+
+             // STEP 7: Click Settings
+             WebElement settingsButton = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//a[@href='/app/settings/project/integrations']")
+                 )
+             );
+
+             settingsButton.click();
+
+             System.out.println("Settings clicked.");
+
+             waitBetweenActions();
+
+
+             // STEP 8: Click Members
+             WebElement membersButton = wait.until(
+                 ExpectedConditions.elementToBeClickable(
+                     By.xpath("//a[@href='/app/settings/teams/members']")
+                 )
+             );
+
+             membersButton.click();
+
+             System.out.println("Members clicked.");
+
+             waitBetweenActions();
+
+             System.out.println("TEAM CREATION AND MEMBERS NAVIGATION COMPLETED");
+
         
 
 
@@ -413,4 +529,14 @@ public class MembersTeam {
             driver.quit();
         }
     }
+
+    public void waitBetweenActions() {
+        try {
+            Thread.sleep(3000); // Wait 3 seconds
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println("Wait interrupted: " + e.getMessage());
+        }
+    
+	}
 }

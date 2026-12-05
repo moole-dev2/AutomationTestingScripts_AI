@@ -6,6 +6,10 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import Utils.ConfigReader;
 
@@ -565,8 +569,67 @@ public class LicensePage {
             System.out.println(
                     "SEARCH CLEARED"
             );
+            
+         // Scroll to the bottom of the page
 
+            js.executeScript("window.scrollTo(0, document.body.scrollHeight);");
 
+            waitBetweenActions();
+
+            System.out.println("Scrolled to the bottom of the page.");
+
+         // Navigate forward four times
+            for (int i = 1; i <= 4; i++) {
+
+                WebElement nextPageButton = wait.until(
+                    ExpectedConditions.elementToBeClickable(
+                        By.xpath("//div[contains(@class,'hidden') and contains(@class,'md:flex')]//button[@aria-label='Next page']")
+                    )
+                );
+
+                // Click Next Page
+                nextPageButton.click();
+
+                // Wait for page content to update
+                Thread.sleep(2500);
+
+                // Capture current page information
+                WebElement pageInfo = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//div[contains(text(),'Showing')]")
+                    )
+                );
+
+                System.out.println("Forward Navigation " + i + ": " + pageInfo.getText());
+
+            }
+            
+         // Navigate backward three times
+            for (int i = 1; i <= 4; i++) {
+
+                WebElement previousPageButton = wait.until(
+                    ExpectedConditions.elementToBeClickable(
+                        By.xpath("//div[contains(@class,'hidden') and contains(@class,'md:flex')]//button[@aria-label='Previous page']")
+                    )
+                );
+
+                // Click Previous Page
+                previousPageButton.click();
+
+                // Wait for page content to update
+                Thread.sleep(2500);
+
+                // Capture current page information
+                WebElement pageInfo = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//div[contains(text(),'Showing')]")
+                    )
+                );
+
+                System.out.println("Backward Navigation " + i + ": " + pageInfo.getText());
+            }
+
+            System.out.println("Three backward navigations completed successfully.");
             // =====================================================
             // TEST COMPLETED
             // =====================================================
@@ -589,7 +652,13 @@ public class LicensePage {
     }
 
 
-    // =============================================================
+    private void waitBetweenActions() {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	// =============================================================
     // SELECT SEVERITY
     // =============================================================
 
