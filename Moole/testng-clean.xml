@@ -1,14 +1,30 @@
 
- <suite name="Moole Automation Suite">
 
+<suite name="Moole Complete Automation Suite">
+
+    <!-- ExtentReports Listener -->
     <listeners>
-        <listener class-name="Reports.TestListener"/>
+        <listener class-name="Reports.ExtentReportListener"/>
     </listeners>
 
-    <test name="Company Tests">
-        <classes>
-            <class name="Company.Leadership"/>
-        </classes>
+    <test name="All Moole Automation Tests">
+
+        <!-- Execute test classes from all these packages -->
+        <packages>
+
+            <package name="Company"/>
+            <package name="Home"/>
+            <package name="Platform"/>
+            <package name="Pricing"/>
+            <package name="ProductsSection"/>
+            <package name="Reports"/>
+            <package name="Resources"/>
+            <package name="SignIn"/>
+            <package name="SignUp"/>
+            <package name="tests"/>
+
+        </packages>
+
     </test>
 
 </suite>

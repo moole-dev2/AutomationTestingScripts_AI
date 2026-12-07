@@ -1,0 +1,29 @@
+<suite name="Failed suite [Moole Complete Automation Suite]">
+  <listeners>
+    <listener class-name="Reports.ExtentReportListener"/>
+  </listeners>
+  <test thread-count="5" name="All Moole Automation Tests(failed)">
+    <classes>
+      <class name="SignIn.ContainerSecurityViewReport">
+        <methods>
+          <include name="IntegrationGitHubTest"/>
+        </methods>
+      </class> <!-- SignIn.ContainerSecurityViewReport -->
+      <class name="SignIn.IntegartionBit">
+        <methods>
+          <include name="IntegrationBitTest"/>
+        </methods>
+      </class> <!-- SignIn.IntegartionBit -->
+      <class name="SignIn.SoftwareCompositionComponents">
+        <methods>
+          <include name="IntegrationGitHubTest"/>
+        </methods>
+      </class> <!-- SignIn.SoftwareCompositionComponents -->
+      <class name="SignUp.BitBucketSignUp">
+        <methods>
+          <include name="BitBucketSignUpTest"/>
+        </methods>
+      </class> <!-- SignUp.BitBucketSignUp -->
+    </classes>
+  </test> <!-- All Moole Automation Tests(failed) -->
+</suite> <!-- Failed suite [Moole Complete Automation Suite] -->
