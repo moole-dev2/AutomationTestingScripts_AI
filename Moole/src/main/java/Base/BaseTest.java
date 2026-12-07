@@ -1,24 +1,41 @@
+
 package Base;
+
+import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import Utils.ConfigReader;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.AfterMethod;
+
 
 public class BaseTest {
 
-    public WebDriver driver;
+    protected WebDriver driver;
+    protected WebDriverWait wait;
 
-    public WebDriver initDriver() {
+    @BeforeMethod
+    public void setUp() {
 
-        ChromeOptions options = new ChromeOptions();
+        driver = new ChromeDriver();
 
-        options.addArguments("--start-maximized");
-        options.addArguments("--disable-notifications");
-        options.addArguments("--remote-allow-origins=*");
+        driver.manage().window().maximize();
 
-        driver = new ChromeDriver(options);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
-        return driver;
+        driver.get("https://moole.ai/auth/signin");
+
+        System.out.println("Browser launched successfully");
+        System.out.println("Sign-in page opened successfully");
+    }
+
+    @AfterMethod
+    public void tearDown() {
+
+        if (driver != null) {
+            driver.quit();
+            System.out.println("Browser closed successfully");
+        }
     }
 }

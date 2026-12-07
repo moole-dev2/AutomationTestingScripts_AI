@@ -3,11 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="Home.AskMoole">
+      <class name="SignIn.APIToken">
         <methods>
-          <include name="GetDemoTest"/>
+          <include name="APITokenTest"/>
         </methods>
-      </class> <!-- Home.AskMoole -->
+      </class> <!-- SignIn.APIToken -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

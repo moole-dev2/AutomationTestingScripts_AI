@@ -1,17 +1,658 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="0" total="66" passed="62" failed="4" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-12-05T16:03:19 CST" name="Default suite" finished-at="2026-12-05T16:03:29 CST" duration-ms="9597">
+  <suite started-at="2026-12-06T19:11:16 CST" name="Moole Complete Automation Suite" finished-at="2026-12-06T20:27:05 CST" duration-ms="4548985">
     <groups>
     </groups>
-    <test started-at="2026-12-05T16:03:19 CST" name="Default test" finished-at="2026-12-05T16:03:29 CST" duration-ms="9597">
+    <test started-at="2026-12-06T19:11:16 CST" name="All Moole Automation Tests" finished-at="2026-12-06T20:27:05 CST" duration-ms="4548985">
+      <class name="tests.ProductsLinksTest">
+        <test-method signature="FooterLinksTestTest()[pri:0, instance:tests.ProductsLinksTest@11c9af63]" started-at="2026-12-06T19:35:05 CST" name="FooterLinksTestTest" finished-at="2026-12-06T19:36:52 CST" duration-ms="107942" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- FooterLinksTestTest -->
+      </class> <!-- tests.ProductsLinksTest -->
+      <class name="SignIn.OrganizationPage">
+        <test-method signature="OrganizationPageTest()[pri:0, instance:SignIn.OrganizationPage@60015ef5]" started-at="2026-12-06T20:14:59 CST" name="OrganizationPageTest" finished-at="2026-12-06T20:16:05 CST" duration-ms="66165" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- OrganizationPageTest -->
+      </class> <!-- SignIn.OrganizationPage -->
+      <class name="SignIn.ChangeinEnvinorment">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.ChangeinEnvinorment@7ee8290b]" started-at="2026-12-06T19:41:43 CST" name="DashboardPageTest" finished-at="2026-12-06T19:43:14 CST" duration-ms="91004" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.ChangeinEnvinorment -->
+      <class name="SignIn.RepositoriesViewReport">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.RepositoriesViewReport@568ff82]" started-at="2026-12-06T20:21:01 CST" name="DashboardPageTest" finished-at="2026-12-06T20:22:19 CST" duration-ms="77164" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.RepositoriesViewReport -->
+      <class name="SignIn.IntegrationGL">
+        <test-method signature="IntegrationGLTest()[pri:0, instance:SignIn.IntegrationGL@687e99d8]" started-at="2026-12-06T20:07:48 CST" name="IntegrationGLTest" finished-at="2026-12-06T20:08:47 CST" duration-ms="59015" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IntegrationGLTest -->
+      </class> <!-- SignIn.IntegrationGL -->
+      <class name="Resources.Runbook">
+        <test-method signature="RunbookTest()[pri:0, instance:Resources.Runbook@291caca8]" started-at="2026-12-06T19:49:11 CST" name="RunbookTest" finished-at="2026-12-06T19:49:47 CST" duration-ms="36485" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- RunbookTest -->
+      </class> <!-- Resources.Runbook -->
+      <class name="SignIn.LoginTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:SignIn.LoginTest@3af9c5b7]" started-at="2026-12-06T20:09:59 CST" name="setUp" finished-at="2026-12-06T20:10:00 CST" duration-ms="990" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyLogin()[pri:0, instance:SignIn.LoginTest@3af9c5b7]" started-at="2026-12-06T20:10:00 CST" name="verifyLogin" finished-at="2026-12-06T20:10:06 CST" duration-ms="6221" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyLogin -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:SignIn.LoginTest@3af9c5b7]" started-at="2026-12-06T20:10:06 CST" name="tearDown" finished-at="2026-12-06T20:10:06 CST" duration-ms="216" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- SignIn.LoginTest -->
+      <class name="ProductsSection.ProductsNavigation">
+        <test-method signature="ProductNavigationTest()[pri:0, instance:ProductsSection.ProductsNavigation@75db5df9]" started-at="2026-12-06T19:29:44 CST" name="ProductNavigationTest" finished-at="2026-12-06T19:30:33 CST" duration-ms="48774" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ProductNavigationTest -->
+      </class> <!-- ProductsSection.ProductsNavigation -->
+      <class name="SignIn.ViewReportSCA">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.ViewReportSCA@186f8716]" started-at="2026-12-06T20:26:11 CST" name="DashboardPageTest" finished-at="2026-12-06T20:27:05 CST" duration-ms="54539" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.ViewReportSCA -->
       <class name="Company.About">
-        <test-method signature="verifyAboutPage()[pri:0, instance:Company.About@9597028]" started-at="2026-12-05T16:03:19 CST" name="verifyAboutPage" finished-at="2026-12-05T16:03:29 CST" duration-ms="9571" status="PASS">
+        <test-method signature="verifyAboutPage()[pri:0, instance:Company.About@2de23121]" started-at="2026-12-06T19:11:16 CST" name="verifyAboutPage" finished-at="2026-12-06T19:11:51 CST" duration-ms="34583" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyAboutPage -->
       </class> <!-- Company.About -->
-    </test> <!-- Default test -->
-  </suite> <!-- Default suite -->
+      <class name="SignIn.IntegrationGitHub">
+        <test-method signature="IntegrationGitHubTest()[pri:0, instance:SignIn.IntegrationGitHub@757277dc]" started-at="2026-12-06T20:07:03 CST" name="IntegrationGitHubTest" finished-at="2026-12-06T20:07:48 CST" duration-ms="45003" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IntegrationGitHubTest -->
+      </class> <!-- SignIn.IntegrationGitHub -->
+      <class name="SignIn.DashboardN">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.DashboardN@561b6512]" started-at="2026-12-06T20:00:44 CST" name="DashboardPageTest" finished-at="2026-12-06T20:02:52 CST" duration-ms="128411" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.DashboardN -->
+      <class name="Home.SubscriptionEmail">
+        <test-method signature="SubscriptionEmailTest()[pri:0, instance:Home.SubscriptionEmail@7530ad9c]" started-at="2026-12-06T19:45:33 CST" name="SubscriptionEmailTest" finished-at="2026-12-06T19:45:42 CST" duration-ms="9570" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- SubscriptionEmailTest -->
+      </class> <!-- Home.SubscriptionEmail -->
+      <class name="SignIn.IntegartionBit">
+        <test-method signature="IntegrationBitTest()[pri:0, instance:SignIn.IntegartionBit@49e5f737]" started-at="2026-12-06T20:05:34 CST" name="IntegrationBitTest" finished-at="2026-12-06T20:06:42 CST" duration-ms="68227" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Bitbucket automation failed: Expected condition failed: waiting for element found by By.xpath: //span[contains(normalize-space(.),'node-test')]/ancestor::div[contains(@class,'cursor-pointer')][1] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//span[contains(normalize-space(.),'node-test')]/ancestor::div[contains(@class,'cursor-pointer')][1]"}.
+(tried for 20 seconds with 500 milliseconds interval)
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49352}, goog:processID: 21276, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49352/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7aa3c31fb0761d65fd40a4ed90a7660f]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Bitbucket automation failed: Expected condition failed: waiting for element found by By.xpath: //span[contains(normalize-space(.),'node-test')]/ancestor::div[contains(@class,'cursor-pointer')][1] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//span[contains(normalize-space(.),'node-test')]/ancestor::div[contains(@class,'cursor-pointer')][1]"}.
+(tried for 20 seconds with 500 milliseconds interval)
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49352}, goog:processID: 21276, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49352/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7aa3c31fb0761d65fd40a4ed90a7660f
+at org.testng.Assert.fail(Assert.java:111)
+at SignIn.IntegartionBit.IntegrationBitTest(IntegartionBit.java:386)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IntegrationBitTest -->
+      </class> <!-- SignIn.IntegartionBit -->
+      <class name="SignIn.Project">
+        <test-method signature="ProjectTest()[pri:0, instance:SignIn.Project@65b3f4a4]" started-at="2026-12-06T20:18:49 CST" name="ProjectTest" finished-at="2026-12-06T20:19:54 CST" duration-ms="65624" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ProjectTest -->
+      </class> <!-- SignIn.Project -->
+      <class name="Platform.Terrain">
+        <test-method signature="TerrainTest()[pri:0, instance:Platform.Terrain@394df057]" started-at="2026-12-06T19:20:33 CST" name="TerrainTest" finished-at="2026-12-06T19:20:58 CST" duration-ms="25525" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TerrainTest -->
+      </class> <!-- Platform.Terrain -->
+      <class name="SignIn.APIToken">
+        <test-method signature="APITokenTest()[pri:0, instance:SignIn.APIToken@4c39bec8]" started-at="2026-12-06T19:24:06 CST" name="APITokenTest" finished-at="2026-12-06T19:25:28 CST" duration-ms="81483" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- APITokenTest -->
+      </class> <!-- SignIn.APIToken -->
+      <class name="SignIn.Findings">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.Findings@445b295b]" started-at="2026-12-06T20:04:31 CST" name="DashboardPageTest" finished-at="2026-12-06T20:05:34 CST" duration-ms="62064" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.Findings -->
+      <class name="Home.LaunchURL">
+        <test-method signature="LaunchURLTest()[pri:0, instance:Home.LaunchURL@4e50c791]" started-at="2026-12-06T19:37:34 CST" name="LaunchURLTest" finished-at="2026-12-06T19:37:37 CST" duration-ms="3491" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- LaunchURLTest -->
+      </class> <!-- Home.LaunchURL -->
+      <class name="Resources.MooleField">
+        <test-method signature="MooleFieldTest()[pri:0, instance:Resources.MooleField@45b4c3a9]" started-at="2026-12-06T19:22:57 CST" name="MooleFieldTest" finished-at="2026-12-06T19:24:06 CST" duration-ms="68799" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- MooleFieldTest -->
+      </class> <!-- Resources.MooleField -->
+      <class name="SignIn.SoftwareCompositionComponents">
+        <test-method signature="IntegrationGitHubTest()[pri:0, instance:SignIn.SoftwareCompositionComponents@5ab9e72c]" started-at="2026-12-06T20:24:51 CST" name="IntegrationGitHubTest" finished-at="2026-12-06T20:26:11 CST" duration-ms="79189" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //button[@aria-label='Actions for 1.2'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//button[@aria-label='Actions for 1.2']"}.
+(tried for 20 seconds with 500 milliseconds interval)
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:61138}, goog:processID: 19484, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:61138/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: f69180c9234acea9ce2f84bfdff5d54f]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //button[@aria-label='Actions for 1.2'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//button[@aria-label='Actions for 1.2']"}.
+(tried for 20 seconds with 500 milliseconds interval)
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:61138}, goog:processID: 19484, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:61138/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: f69180c9234acea9ce2f84bfdff5d54f
+at SignIn.SoftwareCompositionComponents.IntegrationGitHubTest(SoftwareCompositionComponents.java:706)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+Caused by: org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //button[@aria-label='Actions for 1.2'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//button[@aria-label='Actions for 1.2']"}.
+(tried for 20 seconds with 500 milliseconds interval)
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:61138}, goog:processID: 19484, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:61138/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: f69180c9234acea9ce2f84bfdff5d54f
+at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:233)
+at SignIn.SoftwareCompositionComponents.IntegrationGitHubTest(SoftwareCompositionComponents.java:121)
+... 26 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IntegrationGitHubTest -->
+      </class> <!-- SignIn.SoftwareCompositionComponents -->
+      <class name="SignIn.SoftwareComposition">
+        <test-method signature="IntegrationGitHubTest()[pri:0, instance:SignIn.SoftwareComposition@2a266d09]" started-at="2026-12-06T20:22:26 CST" name="IntegrationGitHubTest" finished-at="2026-12-06T20:24:51 CST" duration-ms="145060" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IntegrationGitHubTest -->
+      </class> <!-- SignIn.SoftwareComposition -->
+      <class name="Resources.ZeroDayDictionary">
+        <test-method signature="ZeroDayDictionaryTest()[pri:0, instance:Resources.ZeroDayDictionary@5b94b04d]" started-at="2026-12-06T19:54:11 CST" name="ZeroDayDictionaryTest" finished-at="2026-12-06T19:56:26 CST" duration-ms="134745" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ZeroDayDictionaryTest -->
+      </class> <!-- Resources.ZeroDayDictionary -->
+      <class name="SignIn.ContainerSecurity">
+        <test-method signature="IntegrationGitHubTest()[pri:0, instance:SignIn.ContainerSecurity@192c3f1e]" started-at="2026-12-06T19:56:26 CST" name="IntegrationGitHubTest" finished-at="2026-12-06T19:57:20 CST" duration-ms="53987" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IntegrationGitHubTest -->
+      </class> <!-- SignIn.ContainerSecurity -->
+      <class name="SignIn.NotificationProCreateEmail">
+        <test-method signature="NotificationProCreateEmailTest()[pri:0, instance:SignIn.NotificationProCreateEmail@740773a3]" started-at="2026-12-06T20:12:10 CST" name="NotificationProCreateEmailTest" finished-at="2026-12-06T20:12:55 CST" duration-ms="44943" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- NotificationProCreateEmailTest -->
+      </class> <!-- SignIn.NotificationProCreateEmail -->
+      <class name="SignIn.DashboardPage">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.DashboardPage@2e377400]" started-at="2026-12-06T20:02:52 CST" name="DashboardPageTest" finished-at="2026-12-06T20:03:38 CST" duration-ms="46365" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.DashboardPage -->
+      <class name="SignIn.NotificationsOrg">
+        <test-method signature="NotificationsOrgTest()[pri:0, instance:SignIn.NotificationsOrg@37f1104d]" started-at="2026-12-06T20:12:55 CST" name="NotificationsOrgTest" finished-at="2026-12-06T20:13:58 CST" duration-ms="62986" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- NotificationsOrgTest -->
+      </class> <!-- SignIn.NotificationsOrg -->
+      <class name="ProductsSection.ProductsLinks">
+        <test-method signature="ProductLinksTest()[pri:0, instance:ProductsSection.ProductsLinks@33c911a1]" started-at="2026-12-06T19:21:40 CST" name="ProductLinksTest" finished-at="2026-12-06T19:22:57 CST" duration-ms="77108" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ProductLinksTest -->
+      </class> <!-- ProductsSection.ProductsLinks -->
+      <class name="Home.HomePageN">
+        <test-method signature="homePageTest()[pri:0, instance:Home.HomePageN@1e66f1f5]" started-at="2026-12-06T19:25:53 CST" name="homePageTest" finished-at="2026-12-06T19:29:44 CST" duration-ms="231099" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- homePageTest -->
+      </class> <!-- Home.HomePageN -->
+      <class name="Pricing.PricingN">
+        <test-method signature="EnterpriseTest()[pri:0, instance:Pricing.PricingN@5aebe890]" started-at="2026-12-06T19:20:58 CST" name="EnterpriseTest" finished-at="2026-12-06T19:21:40 CST" duration-ms="42127" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- EnterpriseTest -->
+      </class> <!-- Pricing.PricingN -->
+      <class name="Company.Leadership">
+        <test-method signature="verifyAboutPage()[pri:0, instance:Company.Leadership@7d8704ef]" started-at="2026-12-06T19:36:52 CST" name="verifyAboutPage" finished-at="2026-12-06T19:37:34 CST" duration-ms="41531" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyAboutPage -->
+      </class> <!-- Company.Leadership -->
+      <class name="SignIn.MembersTeam">
+        <test-method signature="MembersTeamTest()[pri:0, instance:SignIn.MembersTeam@7748410a]" started-at="2026-12-06T20:11:24 CST" name="MembersTeamTest" finished-at="2026-12-06T20:12:10 CST" duration-ms="46543" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- MembersTeamTest -->
+      </class> <!-- SignIn.MembersTeam -->
+      <class name="SignIn.MembersProj">
+        <test-method signature="MembersProjTest()[pri:0, instance:SignIn.MembersProj@7c83dc97]" started-at="2026-12-06T20:10:06 CST" name="MembersProjTest" finished-at="2026-12-06T20:11:24 CST" duration-ms="77542" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- MembersProjTest -->
+      </class> <!-- SignIn.MembersProj -->
+      <class name="SignIn.NotificationsProj">
+        <test-method signature="NotoficationsProjTest()[pri:0, instance:SignIn.NotificationsProj@55740540]" started-at="2026-12-06T20:13:58 CST" name="NotoficationsProjTest" finished-at="2026-12-06T20:14:59 CST" duration-ms="60597" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- NotoficationsProjTest -->
+      </class> <!-- SignIn.NotificationsProj -->
+      <class name="Company.MooleExperienceCenter">
+        <test-method signature="MooleExperienceCenterTest()[pri:0, instance:Company.MooleExperienceCenter@13b6aecc]" started-at="2026-12-06T19:44:55 CST" name="MooleExperienceCenterTest" finished-at="2026-12-06T19:45:33 CST" duration-ms="37433" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- MooleExperienceCenterTest -->
+      </class> <!-- Company.MooleExperienceCenter -->
+      <class name="Home.TryProduct">
+        <test-method signature="TryProductTest()[pri:0, instance:Home.TryProduct@58a9760d]" started-at="2026-12-06T19:51:30 CST" name="TryProductTest" finished-at="2026-12-06T19:51:34 CST" duration-ms="3436" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TryProductTest -->
+      </class> <!-- Home.TryProduct -->
+      <class name="SignIn.PlanAndBilling">
+        <test-method signature="PlanAndBillingTest()[pri:0, instance:SignIn.PlanAndBilling@1018bde2]" started-at="2026-12-06T20:16:48 CST" name="PlanAndBillingTest" finished-at="2026-12-06T20:18:49 CST" duration-ms="120933" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- PlanAndBillingTest -->
+      </class> <!-- SignIn.PlanAndBilling -->
+      <class name="Company.TrustCenter">
+        <test-method signature="trustCenterTest()[pri:0, instance:Company.TrustCenter@3c3d9b6b]" started-at="2026-12-06T19:53:40 CST" name="trustCenterTest" finished-at="2026-12-06T19:54:11 CST" duration-ms="30996" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- trustCenterTest -->
+      </class> <!-- Company.TrustCenter -->
+      <class name="ProductsSection.ExploreProducts">
+        <test-method signature="ExploreProductsTest()[pri:0, instance:ProductsSection.ExploreProducts@65d09a04]" started-at="2026-12-06T19:14:17 CST" name="ExploreProductsTest" finished-at="2026-12-06T19:16:24 CST" duration-ms="126646" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ExploreProductsTest -->
+      </class> <!-- ProductsSection.ExploreProducts -->
+      <class name="SignIn.SignIn">
+        <test-method signature="SignInTest()[pri:0, instance:SignIn.SignIn@50caa560]" started-at="2026-12-06T20:22:19 CST" name="SignInTest" finished-at="2026-12-06T20:22:26 CST" duration-ms="7773" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- SignInTest -->
+      </class> <!-- SignIn.SignIn -->
+      <class name="Resources.Briefing">
+        <test-method signature="BriefingTest()[pri:0, instance:Resources.Briefing@6a2f6f80]" started-at="2026-12-06T19:16:24 CST" name="BriefingTest" finished-at="2026-12-06T19:17:15 CST" duration-ms="51216" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- BriefingTest -->
+      </class> <!-- Resources.Briefing -->
+      <class name="SignIn.ContainerImages">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.ContainerImages@1f59a598]" started-at="2026-12-06T19:49:47 CST" name="DashboardPageTest" finished-at="2026-12-06T19:50:51 CST" duration-ms="63505" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.ContainerImages -->
+      <class name="ProductsSection.VulnerabilityDatabasePage">
+        <test-method signature="VulnerabilityDatabaseTest()[pri:0, instance:ProductsSection.VulnerabilityDatabasePage@1190200a]" started-at="2026-12-06T19:45:42 CST" name="VulnerabilityDatabaseTest" finished-at="2026-12-06T19:49:11 CST" duration-ms="208538" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- VulnerabilityDatabaseTest -->
+      </class> <!-- ProductsSection.VulnerabilityDatabasePage -->
+      <class name="tests.CompanyLinksTest">
+        <test-method signature="ResourcesLinksTestTest()[pri:0, instance:tests.CompanyLinksTest@45ca843]" started-at="2026-12-06T19:18:27 CST" name="ResourcesLinksTestTest" finished-at="2026-12-06T19:19:13 CST" duration-ms="45882" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ResourcesLinksTestTest -->
+      </class> <!-- tests.CompanyLinksTest -->
+      <class name="Company.OperationsTheater">
+        <test-method signature="OperationsTheaterTest()[pri:0, instance:Company.OperationsTheater@158a8276]" started-at="2026-12-06T19:50:51 CST" name="OperationsTheaterTest" finished-at="2026-12-06T19:51:30 CST" duration-ms="39436" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- OperationsTheaterTest -->
+      </class> <!-- Company.OperationsTheater -->
+      <class name="Pricing.Individual">
+        <test-method signature="IndividualTest()[pri:0, instance:Pricing.Individual@4961f6af]" started-at="2026-12-06T19:13:48 CST" name="IndividualTest" finished-at="2026-12-06T19:14:17 CST" duration-ms="28586" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IndividualTest -->
+      </class> <!-- Pricing.Individual -->
+      <class name="SignIn.Environment">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.Environment@1757cd72]" started-at="2026-12-06T20:03:38 CST" name="DashboardPageTest" finished-at="2026-12-06T20:04:31 CST" duration-ms="53000" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.Environment -->
+      <class name="SignUp.BitBucketSignUp">
+        <test-method signature="BitBucketSignUpTest()[pri:0, instance:SignUp.BitBucketSignUp@1d8bd0de]" started-at="2026-12-06T19:18:21 CST" name="BitBucketSignUpTest" finished-at="2026-12-06T19:18:27 CST" duration-ms="6542" status="FAIL">
+          <exception class="org.openqa.selenium.NoSuchElementException">
+            <message>
+              <![CDATA[no such element: Unable to locate element: {"method":"xpath","selector":"//a[@href='/auth/signup']"}
+  (Session info: chrome=158.0.8127.108)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [656be98b4ba4d67203b3ece8e395e271, findElement {value=//a[@href='/auth/signup'], using=xpath}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57297}, goog:processID: 21132, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57297/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 656be98b4ba4d67203b3ece8e395e271]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//a[@href='/auth/signup']"}
+  (Session info: chrome=158.0.8127.108)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [656be98b4ba4d67203b3ece8e395e271, findElement {value=//a[@href='/auth/signup'], using=xpath}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:57297}, goog:processID: 21132, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:57297/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 656be98b4ba4d67203b3ece8e395e271
+at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:169)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:142)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:223)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:604)
+at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:166)
+at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:60)
+at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:427)
+at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:421)
+at SignUp.BitBucketSignUp.BitBucketSignUpTest(BitBucketSignUp.java:28)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- BitBucketSignUpTest -->
+      </class> <!-- SignUp.BitBucketSignUp -->
+      <class name="Home.GetDemo">
+        <test-method signature="GetDemoTest()[pri:0, instance:Home.GetDemo@5fbe4146]" started-at="2026-12-06T19:20:16 CST" name="GetDemoTest" finished-at="2026-12-06T19:20:33 CST" duration-ms="16812" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- GetDemoTest -->
+      </class> <!-- Home.GetDemo -->
+      <class name="Home.AskMoole">
+        <test-method signature="GetDemoTest()[pri:0, instance:Home.AskMoole@79d8407f]" started-at="2026-12-06T19:11:51 CST" name="GetDemoTest" finished-at="2026-12-06T19:12:49 CST" duration-ms="58222" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- GetDemoTest -->
+      </class> <!-- Home.AskMoole -->
+      <class name="SignIn.CreatTeam">
+        <test-method signature="CreatTeamTest()[pri:0, instance:SignIn.CreatTeam@7494f96a]" started-at="2026-12-06T19:59:57 CST" name="CreatTeamTest" finished-at="2026-12-06T20:00:44 CST" duration-ms="46705" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- CreatTeamTest -->
+      </class> <!-- SignIn.CreatTeam -->
+      <class name="SignIn.LicensePage">
+        <test-method signature="LicensePageTest()[pri:0, instance:SignIn.LicensePage@e4487af]" started-at="2026-12-06T20:08:47 CST" name="LicensePageTest" finished-at="2026-12-06T20:09:59 CST" duration-ms="72014" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- LicensePageTest -->
+      </class> <!-- SignIn.LicensePage -->
+      <class name="SignIn.IntegrationDocker">
+        <test-method signature="IntegrationGitHubTest()[pri:0, instance:SignIn.IntegrationDocker@5c671d7f]" started-at="2026-12-06T20:06:42 CST" name="IntegrationGitHubTest" finished-at="2026-12-06T20:07:03 CST" duration-ms="20769" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IntegrationGitHubTest -->
+      </class> <!-- SignIn.IntegrationDocker -->
+      <class name="SignIn.Repositories">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.Repositories@f2ff811]" started-at="2026-12-06T20:19:54 CST" name="DashboardPageTest" finished-at="2026-12-06T20:21:01 CST" duration-ms="67097" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.Repositories -->
+      <class name="Company.Careers">
+        <test-method signature="careersTest()[pri:0, instance:Company.Careers@609cd4d8]" started-at="2026-12-06T19:19:13 CST" name="careersTest" finished-at="2026-12-06T19:20:16 CST" duration-ms="62466" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- careersTest -->
+      </class> <!-- Company.Careers -->
+      <class name="Company.Contact">
+        <test-method signature="contactTest()[pri:0, instance:Company.Contact@17f7cd29]" started-at="2026-12-06T19:25:28 CST" name="contactTest" finished-at="2026-12-06T19:25:53 CST" duration-ms="25786" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- contactTest -->
+      </class> <!-- Company.Contact -->
+      <class name="ProductsSection.VulerabilityQueryPage">
+        <test-method signature="VulnerabilityQueryTest()[pri:0, instance:ProductsSection.VulerabilityQueryPage@707194ba]" started-at="2026-12-06T19:37:37 CST" name="VulnerabilityQueryTest" finished-at="2026-12-06T19:41:43 CST" duration-ms="245259" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- VulnerabilityQueryTest -->
+      </class> <!-- ProductsSection.VulerabilityQueryPage -->
+      <class name="SignIn.PAT">
+        <test-method signature="PATTest()[pri:0, instance:SignIn.PAT@2f54a33d]" started-at="2026-12-06T20:16:05 CST" name="PATTest" finished-at="2026-12-06T20:16:48 CST" duration-ms="42964" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- PATTest -->
+      </class> <!-- SignIn.PAT -->
+      <class name="SignIn.ContainerSecurityViewReport">
+        <test-method signature="IntegrationGitHubTest()[pri:0, instance:SignIn.ContainerSecurityViewReport@26b3fd41]" started-at="2026-12-06T19:57:20 CST" name="IntegrationGitHubTest" finished-at="2026-12-06T19:59:57 CST" duration-ms="156853" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <button type="button" class="relative inline-flex shrink-0 items-center gap-2 p-2.5 text-sm cursor-pointer font-medium transition-colors text-offWhite hover:text-white">...</button> is not clickable at point (449, 47). Other element would receive the click: <div class="hidden md:flex items-center min-w-0 flex-1">...</div>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [862fd36beddcba7b4976ee9a2168ce8b, clickElement {id=f.05BCA843D2C742070B3FD7296ECF9A66.d.87106E459D2E20628DB84A92132EF58C.e.2945}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56905}, goog:processID: 19628, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56905/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (862fd36beddcba7b4976ee9a2168ce8b)] -> xpath: //button[.//span[normalize-space()='History']]]
+Session ID: 862fd36beddcba7b4976ee9a2168ce8b]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <button type="button" class="relative inline-flex shrink-0 items-center gap-2 p-2.5 text-sm cursor-pointer font-medium transition-colors text-offWhite hover:text-white">...</button> is not clickable at point (449, 47). Other element would receive the click: <div class="hidden md:flex items-center min-w-0 flex-1">...</div>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [862fd36beddcba7b4976ee9a2168ce8b, clickElement {id=f.05BCA843D2C742070B3FD7296ECF9A66.d.87106E459D2E20628DB84A92132EF58C.e.2945}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56905}, goog:processID: 19628, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56905/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (862fd36beddcba7b4976ee9a2168ce8b)] -> xpath: //button[.//span[normalize-space()='History']]]
+Session ID: 862fd36beddcba7b4976ee9a2168ce8b
+at SignIn.ContainerSecurityViewReport.IntegrationGitHubTest(ContainerSecurityViewReport.java:641)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+Caused by: org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <button type="button" class="relative inline-flex shrink-0 items-center gap-2 p-2.5 text-sm cursor-pointer font-medium transition-colors text-offWhite hover:text-white">...</button> is not clickable at point (449, 47). Other element would receive the click: <div class="hidden md:flex items-center min-w-0 flex-1">...</div>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.41.0', revision: '9fc754f'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [862fd36beddcba7b4976ee9a2168ce8b, clickElement {id=f.05BCA843D2C742070B3FD7296ECF9A66.d.87106E459D2E20628DB84A92132EF58C.e.2945}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: C:\Users\psiri\AppData\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56905}, goog:processID: 19628, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56905/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (862fd36beddcba7b4976ee9a2168ce8b)] -> xpath: //button[.//span[normalize-space()='History']]]
+Session ID: 862fd36beddcba7b4976ee9a2168ce8b
+at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:169)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:142)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:49)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:223)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:604)
+at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+at SignIn.ContainerSecurityViewReport.IntegrationGitHubTest(ContainerSecurityViewReport.java:607)
+... 26 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IntegrationGitHubTest -->
+      </class> <!-- SignIn.ContainerSecurityViewReport -->
+      <class name="Resources.Newsroom">
+        <test-method signature="NewsroomTest()[pri:0, instance:Resources.Newsroom@399c4be1]" started-at="2026-12-06T19:30:33 CST" name="NewsroomTest" finished-at="2026-12-06T19:33:16 CST" duration-ms="162616" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- NewsroomTest -->
+      </class> <!-- Resources.Newsroom -->
+      <class name="Resources.TheSignal">
+        <test-method signature="TheSignalTest()[pri:0, instance:Resources.TheSignal@385e9564]" started-at="2026-12-06T19:51:34 CST" name="TheSignalTest" finished-at="2026-12-06T19:52:43 CST" duration-ms="69569" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TheSignalTest -->
+      </class> <!-- Resources.TheSignal -->
+      <class name="tests.ResourcesLinksTest">
+        <test-method signature="ResourcesLinksTestTest()[pri:0, instance:tests.ResourcesLinksTest@757acd7b]" started-at="2026-12-06T19:43:14 CST" name="ResourcesLinksTestTest" finished-at="2026-12-06T19:44:55 CST" duration-ms="101421" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ResourcesLinksTestTest -->
+      </class> <!-- tests.ResourcesLinksTest -->
+      <class name="SignIn.BillingN">
+        <test-method signature="BillingNTest()[pri:0, instance:SignIn.BillingN@f79e]" started-at="2026-12-06T19:33:16 CST" name="BillingNTest" finished-at="2026-12-06T19:35:05 CST" duration-ms="108638" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- BillingNTest -->
+      </class> <!-- SignIn.BillingN -->
+      <class name="SignIn.AddingRepositories">
+        <test-method signature="DashboardPageTest()[pri:0, instance:SignIn.AddingRepositories@8c3b9d]" started-at="2026-12-06T19:17:15 CST" name="DashboardPageTest" finished-at="2026-12-06T19:18:21 CST" duration-ms="65994" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- DashboardPageTest -->
+      </class> <!-- SignIn.AddingRepositories -->
+      <class name="SignIn.ContainerImagesDocker">
+        <test-method signature="IntegrationGitHubTest()[pri:0, instance:SignIn.ContainerImagesDocker@1e178745]" started-at="2026-12-06T19:52:43 CST" name="IntegrationGitHubTest" finished-at="2026-12-06T19:53:40 CST" duration-ms="57245" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- IntegrationGitHubTest -->
+      </class> <!-- SignIn.ContainerImagesDocker -->
+      <class name="Platform.PlatformDrop">
+        <test-method signature="PlatformDropTest()[pri:0, instance:Platform.PlatformDrop@71e9ddb4]" started-at="2026-12-06T19:12:49 CST" name="PlatformDropTest" finished-at="2026-12-06T19:13:48 CST" duration-ms="59213" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- PlatformDropTest -->
+      </class> <!-- Platform.PlatformDrop -->
+    </test> <!-- All Moole Automation Tests -->
+  </suite> <!-- Moole Complete Automation Suite -->
 </testng-results>

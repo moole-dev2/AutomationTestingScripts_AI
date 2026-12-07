@@ -1,13 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
-  <test thread-count="5" name="Default test(failed)">
+<suite name="Failed suite [Moole Complete Automation Suite]">
+  <listeners>
+    <listener class-name="Reports.ExtentReportListener"/>
+  </listeners>
+  <test thread-count="5" name="All Moole Automation Tests(failed)">
     <classes>
-      <class name="Home.AskMoole">
+      <class name="SignIn.ContainerSecurityViewReport">
         <methods>
-          <include name="GetDemoTest"/>
+          <include name="IntegrationGitHubTest"/>
         </methods>
-      </class> <!-- Home.AskMoole -->
+      </class> <!-- SignIn.ContainerSecurityViewReport -->
+      <class name="SignIn.IntegartionBit">
+        <methods>
+          <include name="IntegrationBitTest"/>
+        </methods>
+      </class> <!-- SignIn.IntegartionBit -->
+      <class name="SignIn.SoftwareCompositionComponents">
+        <methods>
+          <include name="IntegrationGitHubTest"/>
+        </methods>
+      </class> <!-- SignIn.SoftwareCompositionComponents -->
+      <class name="SignUp.BitBucketSignUp">
+        <methods>
+          <include name="BitBucketSignUpTest"/>
+        </methods>
+      </class> <!-- SignUp.BitBucketSignUp -->
     </classes>
-  </test> <!-- Default test(failed) -->
-</suite> <!-- Failed suite [Default suite] -->
+  </test> <!-- All Moole Automation Tests(failed) -->
+</suite> <!-- Failed suite [Moole Complete Automation Suite] -->

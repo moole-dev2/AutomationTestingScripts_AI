@@ -103,9 +103,14 @@ public class APIToken {
             System.out.println("ALL FLOWS COMPLETED SUCCESSFULLY");
 
         } catch (Exception e) {
+
             System.out.println("TEST FAILED");
             e.printStackTrace();
+
+            throw new RuntimeException("API Token test failed", e);
+
         } finally {
+
             driver.quit();
             System.out.println("Browser Closed");
         }
@@ -196,56 +201,81 @@ public class APIToken {
                 System.out.println("Project selection not found: " + e.getMessage());
                 
             }
-         // Locate My Project row
-            By myProjectPath = By.xpath(
-                "//div[contains(@class,'cursor-pointer') and .//span[normalize-space()='My Project']]"
-            );
 
-            // Wait until clickable
-            WebElement myProject = wait.until(
-                ExpectedConditions.elementToBeClickable(myProjectPath)
-            );
+         // ================= SELECT MY PROJECT =================
 
-            // Click My Project
-            myProject.click();
+         By myProjectPath = By.xpath(
+             "//div[contains(@class,'cursor-pointer') " +
+             "and .//span[normalize-space()='My Project']]"
+         );
 
-            System.out.println("My Project clicked successfully");
+         WebElement myProject = wait.until(
+             ExpectedConditions.visibilityOfElementLocated(myProjectPath)
+         );
 
-            waitBetweenActions(driver, 2);
+         // Scroll the row into the center of the screen.
+         // This avoids clicking underneath the sticky header.
+         js.executeScript(
+             "arguments[0].scrollIntoView({block:'center', inline:'nearest'});",
+             myProject
+         );
+
+         // Wait until the element is visible and enabled
+         wait.until(driverInstance -> {
+             WebElement element = driverInstance.findElement(myProjectPath);
+             return element.isDisplayed() && element.isEnabled();
+         });
+
+         try {
+             // Try a normal user-like click first
+             myProject.click();
+
+         } catch (ElementClickInterceptedException e) {
+
+             System.out.println(
+                 "My Project click was intercepted. Using JavaScript click."
+             );
+
+             // Fallback if another element intercepts the click
+             myProject = driver.findElement(myProjectPath);
+
+             js.executeScript(
+                 "arguments[0].click();",
+                 myProject
+             );
+         }
+         System.out.println("My Project clicked successfully");
+
+         waitBetweenActions(driver, 2);
+
 
          // ================= EXPIRY =================
-            try {
+      // ================= EXPIRY =================
+         WebDriverWait shortWait = new WebDriverWait(
+                 driver, Duration.ofSeconds(10)
+         );
 
-                WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(10));
+         WebElement expiryDropdown = shortWait.until(
+                 ExpectedConditions.elementToBeClickable(
+                         By.xpath("//button[.//span[contains(text(),'days')]]")
+                 )
+         );
 
-                // 1. OPEN EXPIRY DROPDOWN
-                WebElement expiryDropdown = shortWait.until(
-                        ExpectedConditions.elementToBeClickable(
-                                By.xpath("//button[.//span[contains(text(),'days')]]")
-                        )
-                );
+         expiryDropdown.click();
 
-                expiryDropdown.click();
-                System.out.println("Expiry dropdown opened");
+         System.out.println("Expiry dropdown opened");
 
-                Thread.sleep(1000);
+         WebElement sixtyDaysOption = shortWait.until(
+                 ExpectedConditions.elementToBeClickable(
+                         By.xpath("//*[contains(text(),'60 days')]")
+                 )
+         );
 
-                // 2. SELECT 60 DAYS
-                WebElement sixtyDaysOption = shortWait.until(
-                        ExpectedConditions.elementToBeClickable(
-                                By.xpath("//*[contains(text(),'60 days')]")
-                        )
-                );
+         sixtyDaysOption.click();
 
-                sixtyDaysOption.click();
-                System.out.println("60 days selected");
+         System.out.println("60 days selected");
 
-                Thread.sleep(1500);
-
-            } catch (Exception e) {
-                System.out.println("Expiry selection failed: " + e.getMessage());
-            }
-
+           
             // 🔴 IMPORTANT FIX: CLOSE PROJECT BLOCK HERE
             }
         //----- GENERATE ----------
@@ -458,138 +488,74 @@ public class APIToken {
         System.out.println("Clicked Regenerate Token option");
     }
 
-    // ================= FULL DELETE FLOW (open menu -> Delete -> type name -> Remove) =================
- // ================= FULL DELETE FLOW =================
-    public static void deleteToken(WebDriver driver,
-                                   WebDriverWait wait,
-                                   JavascriptExecutor js,
-                                   String tokenNameText) throws InterruptedException {
 
-        // Open Actions Menu -> Delete Token
-        clickDeleteOption(driver, wait, js);
+public static void deleteToken(
+        WebDriver driver,
+        WebDriverWait wait,
+        JavascriptExecutor js,
+        String tokenNameText) {
 
-        System.out.println("Clicked Delete Token option");
+    // STEP 1: Open Actions menu and select Delete Token
+    clickDeleteOption(driver, wait, js);
 
-        Thread.sleep(1500);
+    System.out.println("Clicked Delete Token option");
 
-        // =========================================================
-        // ENTER TOKEN NAME
-        // =========================================================
-        // Try to find the confirmation input using common attributes
-        // instead of only input[@type='text'].
+    // STEP 2: Locate the confirmation dialog using its heading
+    By dialogLocator = By.xpath(
+            "//div[.//h3[normalize-space()='Delete " + tokenNameText + "']]"
+    );
 
-        WebElement deleteInput = null;
+    wait.until(ExpectedConditions.visibilityOfElementLocated(
+            By.xpath("//h3[normalize-space()='Delete " + tokenNameText + "']")
+    ));
 
-        String[] inputPaths = {
-                "//input[contains(@placeholder,'token')]",
-                "//input[contains(@placeholder,'Token')]",
-                "//input[contains(@placeholder,'name')]",
-                "//input[contains(@placeholder,'Name')]",
-                "//input[contains(@name,'token')]",
-                "//input[contains(@name,'Token')]",
-                "//input[contains(@name,'name')]",
-                "//input[contains(@name,'Name')]",
-                "//input[@type='text']"
-        };
+    System.out.println("Delete confirmation dialog displayed");
 
-        for (String xpath : inputPaths) {
+    // STEP 3: Locate the Delete confirmation button
+    By deleteButtonLocator = By.xpath(
+            "//button[@type='submit' " +
+            "and contains(@class,'bg-error') " +
+            "and .//span[normalize-space()='Delete']]"
+    );
 
-            try {
+    WebElement deleteButton = wait.until(driverInstance -> {
 
-                List<WebElement> inputs =
-                        driver.findElements(By.xpath(xpath));
+        List<WebElement> buttons =
+                driverInstance.findElements(deleteButtonLocator);
 
-                for (WebElement input : inputs) {
+        for (WebElement button : buttons) {
 
-                    if (input.isDisplayed() && input.isEnabled()) {
-
-                        deleteInput = input;
-
-                        System.out.println(
-                                "Delete confirmation input found using: "
-                                        + xpath
-                        );
-
-                        break;
-                    }
-                }
-
-                if (deleteInput != null) {
-                    break;
-                }
-
-            } catch (Exception ignored) {
+            if (button.isDisplayed() && button.isEnabled()) {
+                return button;
             }
         }
 
-        if (deleteInput == null) {
+        return null;
+    });
 
-            System.out.println(
-                    "Delete confirmation input was not found."
-            );
+    // STEP 4: Scroll into view
+    js.executeScript(
+            "arguments[0].scrollIntoView({block:'center'});",
+            deleteButton
+    );
 
-            throw new RuntimeException(
-                    "Delete confirmation input was not found."
-            );
-        }
+    waitBetweenActions(driver, 1);
 
-        deleteInput.clear();
-        deleteInput.sendKeys(tokenNameText);
+    // STEP 5: Click Delete
+    deleteButton.click();
 
-        System.out.println(
-                "Entered token name: " + tokenNameText
-        );
+    System.out.println("Clicked Delete confirmation button");
 
-        Thread.sleep(500);
+    // STEP 6: Wait until the confirmation dialog disappears
+    wait.until(ExpectedConditions.invisibilityOfElementLocated(
+            By.xpath("//h3[normalize-space()='Delete " + tokenNameText + "']")
+    ));
 
-        // =========================================================
-        // NEW DELETE BUTTON
-        // =========================================================
-        //
-        // HTML:
-        //
-        // <button type="submit"
-        //        class="... bg-error ...">
-        //     <span class="flex items-center gap-2">
-        //         Delete
-        //     </span>
-        // </button>
-        //
-        // =========================================================
+    System.out.println("Token deleted successfully");
 
-        WebElement deleteBtn = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        By.xpath(
-                                "//button[@type='submit' " +
-                                "and contains(@class,'bg-error') " +
-                                "and .//span[normalize-space()='Delete']]"
-                        )
-                )
-        );
+    waitBetweenActions(driver, 2);
+}
 
-        js.executeScript(
-                "arguments[0].scrollIntoView({block:'center'});",
-                deleteBtn
-        );
-
-        Thread.sleep(500);
-
-        try {
-
-            deleteBtn.click();
-
-        } catch (Exception e) {
-
-            js.executeScript(
-                    "arguments[0].click();",
-                    deleteBtn
-            );
-        }
-
-        System.out.println("Deleted Token Successfully");
-
-        Thread.sleep(2000);
-    }
     // ================= DEBUG HELPER =================
     public static void dumpButtons(JavascriptExecutor js, String reason) {
         System.out.println(reason);
